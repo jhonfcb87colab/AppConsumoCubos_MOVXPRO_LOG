@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+
+# Configuración con credenciales - NO subir al repositorio
+appsettings.json
+
+# Plantilla de ejemplo sí se sube (sin valores reales)
+!appsettings.example.json
+
+# Visual Studio
+.vs/
+*.user
+
+# Quitar todos los ejecutables y librerías compiladas
+#*.dll
+#*.exe
+

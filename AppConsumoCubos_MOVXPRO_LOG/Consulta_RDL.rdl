@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <rd:ReportUnitType>Mm</rd:ReportUnitType>
+  <rd:ReportID>9eeed72f-a2bf-40ed-8b06-088a4a182393</rd:ReportID>
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.1.30001.02</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.1.30001.02</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2026-12-01T16:45:32.8326184Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource1">
+      <rd:SecurityType>Integrated</rd:SecurityType>
+      <ConnectionProperties>
+        <DataProvider>OLEDB-MD</DataProvider>
+        <ConnectString>Data Source=serv-dbi01;Initial Catalog=SIG_COL_LOGISTICA</ConnectString>
+        <IntegratedSecurity>true</IntegratedSecurity>
+      </ConnectionProperties>
+      <rd:DataSourceID>458c327c-bdb8-48ad-90aa-0545bc5b1f06</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet1">
+      <Query>
+        <DataSourceName>DataSource1</DataSourceName>
+        <rd:DesignerState>
+          <QueryDefinition xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.microsoft.com/AnalysisServices/QueryDefinition">
+            <CommandType>MDX</CommandType>
+            <Type>Query</Type>
+            <QuerySpecification xsi:type="MDXQuerySpecification">
+              <Select>
+                <Items>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>TIEMPO</DimensionName>
+                      <HierarchyName>Año</HierarchyName>
+                      <HierarchyUniqueName>[TIEMPO].[Año]</HierarchyUniqueName>
+                      <LevelName>Año</LevelName>
+                      <UniqueName>[TIEMPO].[Año].[Año]</UniqueName>
+                    </ID>
+                    <ItemCaption>Año</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>TIEMPO</DimensionName>
+                      <HierarchyName>Dia</HierarchyName>
+                      <HierarchyUniqueName>[TIEMPO].[Dia]</HierarchyUniqueName>
+                      <LevelName>Dia</LevelName>
+                      <UniqueName>[TIEMPO].[Dia].[Dia]</UniqueName>
+                    </ID>
+                    <ItemCaption>Dia</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>TIEMPO</DimensionName>
+                      <HierarchyName>MesDelAño</HierarchyName>
+                      <HierarchyUniqueName>[TIEMPO].[MesDelAño]</HierarchyUniqueName>
+                      <LevelName>MesDelAño</LevelName>
+                      <UniqueName>[TIEMPO].[MesDelAño].[MesDelAño]</UniqueName>
+                    </ID>
+                    <ItemCaption>MesDelAño</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>DIM_GEOGRAFIA_PE_ZONA_GEO</DimensionName>
+                      <HierarchyName>NOMBRE CPL</HierarchyName>
+                      <HierarchyUniqueName>[DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE CPL]</HierarchyUniqueName>
+                      <LevelName>NOMBRE CPL</LevelName>
+                      <UniqueName>[DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE CPL].[NOMBRE CPL]</UniqueName>
+                    </ID>
+                    <ItemCaption>NOMBRE CPL</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>DIM_GEOGRAFIA_PE_ZONA_GEO</DimensionName>
+                      <HierarchyName>NOMBRE REGIONAL</HierarchyName>
+                      <HierarchyUniqueName>[DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE REGIONAL]</HierarchyUniqueName>
+                      <LevelName>NOMBRE REGIONAL</LevelName>
+                      <UniqueName>[DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE REGIONAL].[NOMBRE REGIONAL]</UniqueName>
+                    </ID>
+                    <ItemCaption>NOMBRE REGIONAL</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>UEN PROD SUBP</DimensionName>
+                      <HierarchyName>NOMBRE UEN</HierarchyName>
+                      <HierarchyUniqueName>[UEN PROD SUBP].[NOMBRE UEN]</HierarchyUniqueName>
+                      <LevelName>NOMBRE UEN</LevelName>
+                      <UniqueName>[UEN PROD SUBP].[NOMBRE UEN].[NOMBRE UEN]</UniqueName>
+                    </ID>
+                    <ItemCaption>NOMBRE UEN</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>PROCESO_CONCEPTO</DimensionName>
+                      <HierarchyName>PROCESO_CONCEPTO</HierarchyName>
+                      <HierarchyUniqueName>[PROCESO_CONCEPTO].[PROCESO_CONCEPTO]</HierarchyUniqueName>
+                      <LevelName>Nombre Proceso</LevelName>
+                      <UniqueName>[PROCESO_CONCEPTO].[PROCESO_CONCEPTO].[Nombre Proceso]</UniqueName>
+                    </ID>
+                    <ItemCaption>Nombre Proceso</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>PROCESO_CONCEPTO</DimensionName>
+                      <HierarchyName>PROCESO_CONCEPTO</HierarchyName>
+                      <HierarchyUniqueName>[PROCESO_CONCEPTO].[PROCESO_CONCEPTO]</HierarchyUniqueName>
+                      <LevelName>Nombre Concepto</LevelName>
+                      <UniqueName>[PROCESO_CONCEPTO].[PROCESO_CONCEPTO].[Nombre Concepto]</UniqueName>
+                    </ID>
+                    <ItemCaption>Nombre Concepto</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>PROCESO_CONCEPTO</DimensionName>
+                      <HierarchyName>Nombre Proceso</HierarchyName>
+                      <HierarchyUniqueName>[PROCESO_CONCEPTO].[Nombre Proceso]</HierarchyUniqueName>
+                      <LevelName>Nombre Proceso</LevelName>
+                      <UniqueName>[PROCESO_CONCEPTO].[Nombre Proceso].[Nombre Proceso]</UniqueName>
+                    </ID>
+                    <ItemCaption>Nombre Proceso</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>MODO PAGO</DimensionName>
+                      <HierarchyName>MODO PADO</HierarchyName>
+                      <HierarchyUniqueName>[MODO PAGO].[MODO PADO]</HierarchyUniqueName>
+                      <LevelName>MODO PADO</LevelName>
+                      <UniqueName>[MODO PAGO].[MODO PADO].[MODO PADO]</UniqueName>
+                    </ID>
+                    <ItemCaption>MODO PADO</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>ZONA_URBANA</DimensionName>
+                      <HierarchyName>Nombre Zona Urba</HierarchyName>
+                      <HierarchyUniqueName>[ZONA_URBANA].[Nombre Zona Urba]</HierarchyUniqueName>
+                      <LevelName>Nombre Zona Urba</LevelName>
+                      <UniqueName>[ZONA_URBANA].[Nombre Zona Urba].[Nombre Zona Urba]</UniqueName>
+                    </ID>
+                    <ItemCaption>Nombre Zona Urba</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>CATEGORIA ZONA URBANA</DimensionName>
+                      <HierarchyName>NOMBRE CATEGORIA ZONA URBA</HierarchyName>
+                      <HierarchyUniqueName>[CATEGORIA ZONA URBANA].[NOMBRE CATEGORIA ZONA URBA]</HierarchyUniqueName>
+                      <LevelName>NOMBRE CATEGORIA ZONA URBA</LevelName>
+                      <UniqueName>[CATEGORIA ZONA URBANA].[NOMBRE CATEGORIA ZONA URBA].[NOMBRE CATEGORIA ZONA URBA]</UniqueName>
+                    </ID>
+                    <ItemCaption>NOMBRE CATEGORIA ZONA URBA</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>HORAS</DimensionName>
+                      <HierarchyName>HORA</HierarchyName>
+                      <HierarchyUniqueName>[HORAS].[HORA]</HierarchyUniqueName>
+                      <LevelName>HORA</LevelName>
+                      <UniqueName>[HORAS].[HORA].[HORA]</UniqueName>
+                    </ID>
+                    <ItemCaption>HORA</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>HORAS</DimensionName>
+                      <HierarchyName>JORNADA</HierarchyName>
+                      <HierarchyUniqueName>[HORAS].[JORNADA]</HierarchyUniqueName>
+                      <LevelName>JORNADA</LevelName>
+                      <UniqueName>[HORAS].[JORNADA].[JORNADA]</UniqueName>
+                    </ID>
+                    <ItemCaption>JORNADA</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>VEHICULOS</DimensionName>
+                      <HierarchyName>PLACA VEHICULO</HierarchyName>
+                      <HierarchyUniqueName>[VEHICULOS].[PLACA VEHICULO]</HierarchyUniqueName>
+                      <LevelName>PLACA VEHICULO</LevelName>
+                      <UniqueName>[VEHICULOS].[PLACA VEHICULO].[PLACA VEHICULO]</UniqueName>
+                    </ID>
+                    <ItemCaption>PLACA VEHICULO</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>TIEMPO_ENTREGA_ENVIO</DimensionName>
+                      <HierarchyName>Nombre Tiempo</HierarchyName>
+                      <HierarchyUniqueName>[TIEMPO_ENTREGA_ENVIO].[Nombre Tiempo]</HierarchyUniqueName>
+                      <LevelName>Nombre Tiempo</LevelName>
+                      <UniqueName>[TIEMPO_ENTREGA_ENVIO].[Nombre Tiempo].[Nombre Tiempo]</UniqueName>
+                    </ID>
+                    <ItemCaption>Nombre Tiempo</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>ESTADO FISICO ENV</DimensionName>
+                      <HierarchyName>NOMBRE ESTADO FISICO</HierarchyName>
+                      <HierarchyUniqueName>[ESTADO FISICO ENV].[NOMBRE ESTADO FISICO]</HierarchyUniqueName>
+                      <LevelName>NOMBRE ESTADO FISICO</LevelName>
+                      <UniqueName>[ESTADO FISICO ENV].[NOMBRE ESTADO FISICO].[NOMBRE ESTADO FISICO]</UniqueName>
+                    </ID>
+                    <ItemCaption>NOMBRE ESTADO FISICO</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>DIM CARACTERISTICAS ENTREGA</DimensionName>
+                      <HierarchyName>Modo Entrega</HierarchyName>
+                      <HierarchyUniqueName>[DIM CARACTERISTICAS ENTREGA].[Modo Entrega]</HierarchyUniqueName>
+                      <LevelName>Modo Entrega</LevelName>
+                      <UniqueName>[DIM CARACTERISTICAS ENTREGA].[Modo Entrega].[Modo Entrega]</UniqueName>
+                    </ID>
+                    <ItemCaption>Modo Entrega</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Level">
+                      <DimensionName>OPERATIVOS</DimensionName>
+                      <HierarchyName>Nombre Operativo</HierarchyName>
+                      <HierarchyUniqueName>[OPERATIVOS].[Nombre Operativo]</HierarchyUniqueName>
+                      <LevelName>Nombre Operativo</LevelName>
+                      <UniqueName>[OPERATIVOS].[Nombre Operativo].[Nombre Operativo]</UniqueName>
+                    </ID>
+                    <ItemCaption>Nombre Operativo</ItemCaption>
+                    <UniqueName>true</UniqueName>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Measure">
+                      <MeasureName>Cantidad Guias</MeasureName>
+                      <UniqueName>[Measures].[Cantidad Guias]</UniqueName>
+                    </ID>
+                    <ItemCaption>Cantidad Guias</ItemCaption>
+                    <BackColor>true</BackColor>
+                    <ForeColor>true</ForeColor>
+                    <FontFamily>true</FontFamily>
+                    <FontSize>true</FontSize>
+                    <FontWeight>true</FontWeight>
+                    <FontStyle>true</FontStyle>
+                    <FontDecoration>true</FontDecoration>
+                    <FormattedValue>true</FormattedValue>
+                    <FormatString>true</FormatString>
+                  </Item>
+                  <Item>
+                    <ID xsi:type="Measure">
+                      <MeasureName>Cantidad Envios</MeasureName>
+                      <UniqueName>[Measures].[Cantidad Envios]</UniqueName>
+                    </ID>
+                    <ItemCaption>Cantidad Envios</ItemCaption>
+                    <BackColor>true</BackColor>
+                    <ForeColor>true</ForeColor>
+                    <FontFamily>true</FontFamily>
+                    <FontSize>true</FontSize>
+                    <FontWeight>true</FontWeight>
+                    <FontStyle>true</FontStyle>
+                    <FontDecoration>true</FontDecoration>
+                    <FormattedValue>true</FormattedValue>
+                    <FormatString>true</FormatString>
+                  </Item>
+                </Items>
+              </Select>
+              <AutoExecute>false</AutoExecute>
+              <From>MOVIMIENTO_POR_PROCESO_VEHICULO</From>
+              <Filter>
+                <FilterItems />
+              </Filter>
+              <Calculations />
+              <Aggregates />
+              <QueryProperties />
+            </QuerySpecification>
+            <Query>
+              <Statement>SELECT NON EMPTY 
+	{ 	
+		[Measures].[Cantidad Guias], 
+		[Measures].[Cantidad Envios] 
+	} ON COLUMNS, NON EMPTY 
+		{ (
+			[TIEMPO].[Año].[Año].ALLMEMBERS * 
+			[TIEMPO].[Dia].[Dia].ALLMEMBERS * 
+			[TIEMPO].[MesDelAño].[MesDelAño].ALLMEMBERS * 
+			[DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE CPL].[NOMBRE CPL].ALLMEMBERS * 
+			[DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE REGIONAL].[NOMBRE REGIONAL].ALLMEMBERS * 
+			[UEN PROD SUBP].[NOMBRE UEN].[NOMBRE UEN].ALLMEMBERS * 
+			[PROCESO_CONCEPTO].[PROCESO_CONCEPTO].[Nombre Concepto].ALLMEMBERS * 
+			[PROCESO_CONCEPTO].[Nombre Proceso].[Nombre Proceso].ALLMEMBERS * 
+			[MODO PAGO].[MODO PADO].[MODO PADO].ALLMEMBERS * 
+			[ZONA_URBANA].[Nombre Zona Urba].[Nombre Zona Urba].ALLMEMBERS * 
+			[CATEGORIA ZONA URBANA].[NOMBRE CATEGORIA ZONA URBA].[NOMBRE CATEGORIA ZONA URBA].ALLMEMBERS * 
+			[HORAS].[HORA].[HORA].ALLMEMBERS * 
+			[HORAS].[JORNADA].[JORNADA].ALLMEMBERS * 
+			[VEHICULOS].[PLACA VEHICULO].[PLACA VEHICULO].ALLMEMBERS * 
+			[TIEMPO_ENTREGA_ENVIO].[Nombre Tiempo].[Nombre Tiempo].ALLMEMBERS * 
+			[ESTADO FISICO ENV].[NOMBRE ESTADO FISICO].[NOMBRE ESTADO FISICO].ALLMEMBERS * 
+			[DIM CARACTERISTICAS ENTREGA].[Modo Entrega].[Modo Entrega].ALLMEMBERS * 
+			[OPERATIVOS].[Nombre Operativo].[Nombre Operativo].ALLMEMBERS 
+		) } DIMENSION PROPERTIES MEMBER_CAPTION, 	
+MEMBER_UNIQUE_NAME 
+ON ROWS FROM ( SELECT ( { 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[DEVOLUCION ZONA URBANA], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[ENTRADA DE REGIONAL], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[ENTRADA DE ZONA URBANA], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[ENTRADA PUNTO DE SERVICIO], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[ENTREGA VERIFICADA], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[REVERSION PROCESO OPERATIVO], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[SALIDA A ZONA URBANA] 
+						} ) 
+ON COLUMNS FROM ( SELECT ( { [TIEMPO].[Dia].&amp;[30] } ) 
+ON COLUMNS FROM ( SELECT ( { [TIEMPO].[MONTH OF YEAR].&amp;[11] } ) 
+ON COLUMNS FROM ( SELECT ( { [TIEMPO].[Año].&amp;[2026] } ) 
+ON COLUMNS FROM [MOVIMIENTO_POR_PROCESO_VEHICULO])))) 
+WHERE ( [TIEMPO].[MONTH OF YEAR].&amp;[11] ) 
+CELL PROPERTIES VALUE, BACK_COLOR, FORE_COLOR, FORMATTED_VALUE, FORMAT_STRING, FONT_NAME, FONT_SIZE, FONT_FLAGS
+  </Statement>
+              <ParameterDefinitions />
+            </Query>
+          </QueryDefinition>
+        </rd:DesignerState>
+        <CommandText>SELECT NON EMPTY 
+	{ 	
+		[Measures].[Cantidad Guias], 
+		[Measures].[Cantidad Envios] 
+	} ON COLUMNS, NON EMPTY 
+		{ (
+			[TIEMPO].[Año].[Año].ALLMEMBERS * 
+			[TIEMPO].[Dia].[Dia].ALLMEMBERS * 
+			[TIEMPO].[MesDelAño].[MesDelAño].ALLMEMBERS * 
+			[DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE CPL].[NOMBRE CPL].ALLMEMBERS * 
+			[DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE REGIONAL].[NOMBRE REGIONAL].ALLMEMBERS * 
+			[UEN PROD SUBP].[NOMBRE UEN].[NOMBRE UEN].ALLMEMBERS * 
+			[PROCESO_CONCEPTO].[PROCESO_CONCEPTO].[Nombre Concepto].ALLMEMBERS * 
+			[PROCESO_CONCEPTO].[Nombre Proceso].[Nombre Proceso].ALLMEMBERS * 
+			[MODO PAGO].[MODO PADO].[MODO PADO].ALLMEMBERS * 
+			[ZONA_URBANA].[Nombre Zona Urba].[Nombre Zona Urba].ALLMEMBERS * 
+			[CATEGORIA ZONA URBANA].[NOMBRE CATEGORIA ZONA URBA].[NOMBRE CATEGORIA ZONA URBA].ALLMEMBERS * 
+			[HORAS].[HORA].[HORA].ALLMEMBERS * 
+			[HORAS].[JORNADA].[JORNADA].ALLMEMBERS * 
+			[VEHICULOS].[PLACA VEHICULO].[PLACA VEHICULO].ALLMEMBERS * 
+			[TIEMPO_ENTREGA_ENVIO].[Nombre Tiempo].[Nombre Tiempo].ALLMEMBERS * 
+			[ESTADO FISICO ENV].[NOMBRE ESTADO FISICO].[NOMBRE ESTADO FISICO].ALLMEMBERS * 
+			[DIM CARACTERISTICAS ENTREGA].[Modo Entrega].[Modo Entrega].ALLMEMBERS * 
+			[OPERATIVOS].[Nombre Operativo].[Nombre Operativo].ALLMEMBERS 
+		) } DIMENSION PROPERTIES MEMBER_CAPTION, 	
+MEMBER_UNIQUE_NAME 
+ON ROWS FROM ( SELECT ( { 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[DEVOLUCION ZONA URBANA], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[ENTRADA DE REGIONAL], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[ENTRADA DE ZONA URBANA], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[ENTRADA PUNTO DE SERVICIO], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[ENTREGA VERIFICADA], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[REVERSION PROCESO OPERATIVO], 
+						[PROCESO_CONCEPTO].[Nombre Proceso].&amp;[SALIDA A ZONA URBANA] 
+						} ) 
+ON COLUMNS FROM ( SELECT ( { [TIEMPO].[Dia].&amp;[30] } ) 
+ON COLUMNS FROM ( SELECT ( { [TIEMPO].[MONTH OF YEAR].&amp;[11] } ) 
+ON COLUMNS FROM ( SELECT ( { [TIEMPO].[Año].&amp;[2026] } ) 
+ON COLUMNS FROM [MOVIMIENTO_POR_PROCESO_VEHICULO])))) 
+WHERE ( [TIEMPO].[MONTH OF YEAR].&amp;[11] ) 
+CELL PROPERTIES VALUE, BACK_COLOR, FORE_COLOR, FORMATTED_VALUE, FORMAT_STRING, FONT_NAME, FONT_SIZE, FONT_FLAGS
+  </CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Año">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[TIEMPO].[Año].[Año]" /&gt;</DataField>
+        </Field>
+        <Field Name="Dia">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[TIEMPO].[Dia].[Dia]" /&gt;</DataField>
+        </Field>
+        <Field Name="MesDelAño">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[TIEMPO].[MesDelAño].[MesDelAño]" /&gt;</DataField>
+        </Field>
+        <Field Name="NOMBRE_CPL">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE CPL].[NOMBRE CPL]" /&gt;</DataField>
+        </Field>
+        <Field Name="NOMBRE_REGIONAL">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE REGIONAL].[NOMBRE REGIONAL]" /&gt;</DataField>
+        </Field>
+        <Field Name="NOMBRE_UEN">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[UEN PROD SUBP].[NOMBRE UEN].[NOMBRE UEN]" /&gt;</DataField>
+        </Field>
+        <Field Name="Nombre_Proceso">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[PROCESO_CONCEPTO].[PROCESO_CONCEPTO].[Nombre Proceso]" /&gt;</DataField>
+        </Field>
+        <Field Name="Nombre_Concepto">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[PROCESO_CONCEPTO].[PROCESO_CONCEPTO].[Nombre Concepto]" /&gt;</DataField>
+        </Field>
+        <Field Name="Nombre_Proceso2">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[PROCESO_CONCEPTO].[Nombre Proceso].[Nombre Proceso]" /&gt;</DataField>
+        </Field>
+        <Field Name="MODO_PADO">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[MODO PAGO].[MODO PADO].[MODO PADO]" /&gt;</DataField>
+        </Field>
+        <Field Name="Nombre_Zona_Urba">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[ZONA_URBANA].[Nombre Zona Urba].[Nombre Zona Urba]" /&gt;</DataField>
+        </Field>
+        <Field Name="NOMBRE_CATEGORIA_ZONA_URBA">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[CATEGORIA ZONA URBANA].[NOMBRE CATEGORIA ZONA URBA].[NOMBRE CATEGORIA ZONA URBA]" /&gt;</DataField>
+        </Field>
+        <Field Name="HORA">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[HORAS].[HORA].[HORA]" /&gt;</DataField>
+        </Field>
+        <Field Name="JORNADA">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[HORAS].[JORNADA].[JORNADA]" /&gt;</DataField>
+        </Field>
+        <Field Name="PLACA_VEHICULO">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[VEHICULOS].[PLACA VEHICULO].[PLACA VEHICULO]" /&gt;</DataField>
+        </Field>
+        <Field Name="Nombre_Tiempo">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[TIEMPO_ENTREGA_ENVIO].[Nombre Tiempo].[Nombre Tiempo]" /&gt;</DataField>
+        </Field>
+        <Field Name="NOMBRE_ESTADO_FISICO">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[ESTADO FISICO ENV].[NOMBRE ESTADO FISICO].[NOMBRE ESTADO FISICO]" /&gt;</DataField>
+        </Field>
+        <Field Name="Modo_Entrega">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[DIM CARACTERISTICAS ENTREGA].[Modo Entrega].[Modo Entrega]" /&gt;</DataField>
+        </Field>
+        <Field Name="Nombre_Operativo">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Level" UniqueName="[OPERATIVOS].[Nombre Operativo].[Nombre Operativo]" /&gt;</DataField>
+        </Field>
+        <Field Name="Cantidad_Guias">
+          <rd:TypeName>System.Int32</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Measure" UniqueName="[Measures].[Cantidad Guias]" /&gt;</DataField>
+        </Field>
+        <Field Name="Cantidad_Envios">
+          <rd:TypeName>System.Int32</rd:TypeName>
+          <DataField>&lt;?xml version="1.0" encoding="utf-8"?&gt;&lt;Field xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Measure" UniqueName="[Measures].[Cantidad Envios]" /&gt;</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="ReportTitle">
+            <rd:WatermarkTextbox>Title</rd:WatermarkTextbox>
+            <rd:DefaultName>ReportTitle</rd:DefaultName>
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value />
+                    <Style>
+                      <FontFamily>Segoe UI Light</FontFamily>
+                      <FontSize>28pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>0mm</Top>
+            <Height>12.7mm</Height>
+            <Width>139.7mm</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+        </ReportItems>
+        <Height>57.15mm</Height>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Body>
+      <Width>152.4mm</Width>
+      <Page>
+        <PageFooter>
+          <Height>11.43mm</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="ExecutionTime">
+              <rd:DefaultName>ExecutionTime</rd:DefaultName>
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!ExecutionTime</Value>
+                      <Style />
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>5.08mm</Top>
+              <Left>101.6mm</Left>
+              <Height>6.35mm</Height>
+              <Width>50.8mm</Width>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </PageFooter>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>21cm</PageWidth>
+        <LeftMargin>2cm</LeftMargin>
+        <RightMargin>2cm</RightMargin>
+        <TopMargin>2cm</TopMargin>
+        <BottomMargin>2cm</BottomMargin>
+        <ColumnSpacing>0.13cm</ColumnSpacing>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+</Report>
