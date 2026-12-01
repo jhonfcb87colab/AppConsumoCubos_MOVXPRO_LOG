@@ -13,6 +13,6 @@ appsettings.json
 *.user
 
 # Quitar todos los ejecutables y librerías compiladas
-#*.dll
-#*.exe
+*.dll
+*.exe
 
