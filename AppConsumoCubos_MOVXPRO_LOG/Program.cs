@@ -67,8 +67,13 @@ try
         using var reader = cmd.ExecuteReader();
         int filas = InsertRows(sqlConn, reader, anio, mes, dia);
 
-        totalFilas += filas;
-        Console.WriteLine($"{filas} filas insertadas.");
+        if (filas < 0)
+            Console.WriteLine("Sin datos para esta fecha (cubo vacío).");
+        else
+        {
+            totalFilas += filas;
+            Console.WriteLine($"{filas} filas insertadas.");
+        }
     }
 
     Console.WriteLine($"Proceso completado. Total filas: {totalFilas}  |  {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
@@ -102,35 +107,38 @@ catch (Exception ex)
 // ─── Construcción dinámica del MDX ───────────────────────────────────────────
 // Con $$""" las llaves simples { } son literales (MDX), y {{expr}} es interpolación C#
 static string BuildMdx(int anio, int mes, int dia, string cubo = "MOVIMIENTO_POR_PROCESO_VEHICULO") => $$"""
-    SELECT NON EMPTY
+SELECT NON EMPTY
+    {
+        [Measures].[Cantidad Guias],
+        [Measures].[Cantidad Envios]
+    } ON COLUMNS,
+NON EMPTY
+    {(
+        [TIEMPO].[Año].[Año].ALLMEMBERS *
+        [TIEMPO].[Dia].[Dia].ALLMEMBERS *
+        [TIEMPO].[MesDelAño].[MesDelAño].ALLMEMBERS *
+        [DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE CPL].[NOMBRE CPL].ALLMEMBERS *
+        [DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE REGIONAL].[NOMBRE REGIONAL].ALLMEMBERS *
+        [UEN PROD SUBP].[NOMBRE UEN].[NOMBRE UEN].ALLMEMBERS *
+        [PROCESO_CONCEPTO].[PROCESO_CONCEPTO].[Nombre Concepto].ALLMEMBERS *
+        [PROCESO_CONCEPTO].[Nombre Proceso].[Nombre Proceso].ALLMEMBERS *
+        [MODO PAGO].[MODO PADO].[MODO PADO].ALLMEMBERS *
+        [ZONA_URBANA].[Nombre Zona Urba].[Nombre Zona Urba].ALLMEMBERS *
+        [CATEGORIA ZONA URBANA].[NOMBRE CATEGORIA ZONA URBA].[NOMBRE CATEGORIA ZONA URBA].ALLMEMBERS *
+        [HORAS].[HORA].[HORA].ALLMEMBERS *
+        [HORAS].[JORNADA].[JORNADA].ALLMEMBERS *
+        [VEHICULOS].[PLACA VEHICULO].[PLACA VEHICULO].ALLMEMBERS *
+        [TIEMPO_ENTREGA_ENVIO].[Nombre Tiempo].[Nombre Tiempo].ALLMEMBERS *
+        [ESTADO FISICO ENV].[NOMBRE ESTADO FISICO].[NOMBRE ESTADO FISICO].ALLMEMBERS *
+        [DIM CARACTERISTICAS ENTREGA].[Modo Entrega].[Modo Entrega].ALLMEMBERS *
+        [OPERATIVOS].[Nombre Operativo].[Nombre Operativo].ALLMEMBERS *
+        [MANEJA_CLIENTE].[MANEJA CLIENTE].[MANEJA CLIENTE].ALLMEMBERS *
+        [CLIENTES].[NOMBRE CLIENTE].[NOMBRE CLIENTE].ALLMEMBERS
+    )}
+ON ROWS
+FROM (
+    SELECT (
         {
-            [Measures].[Cantidad Guias],
-            [Measures].[Cantidad Envios]
-        } ON COLUMNS,
-    NON EMPTY
-        {(
-            [TIEMPO].[Año].[Año].ALLMEMBERS *
-            [TIEMPO].[Dia].[Dia].ALLMEMBERS *
-            [TIEMPO].[MesDelAño].[MesDelAño].ALLMEMBERS *
-            [DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE CPL].[NOMBRE CPL].ALLMEMBERS *
-            [DIM_GEOGRAFIA_PE_ZONA_GEO].[NOMBRE REGIONAL].[NOMBRE REGIONAL].ALLMEMBERS *
-            [UEN PROD SUBP].[NOMBRE UEN].[NOMBRE UEN].ALLMEMBERS *
-            [PROCESO_CONCEPTO].[PROCESO_CONCEPTO].[Nombre Concepto].ALLMEMBERS *
-            [PROCESO_CONCEPTO].[Nombre Proceso].[Nombre Proceso].ALLMEMBERS *
-            [MODO PAGO].[MODO PADO].[MODO PADO].ALLMEMBERS *
-            [ZONA_URBANA].[Nombre Zona Urba].[Nombre Zona Urba].ALLMEMBERS *
-            [CATEGORIA ZONA URBANA].[NOMBRE CATEGORIA ZONA URBA].[NOMBRE CATEGORIA ZONA URBA].ALLMEMBERS *
-            [HORAS].[HORA].[HORA].ALLMEMBERS *
-            [HORAS].[JORNADA].[JORNADA].ALLMEMBERS *
-            [VEHICULOS].[PLACA VEHICULO].[PLACA VEHICULO].ALLMEMBERS *
-            [TIEMPO_ENTREGA_ENVIO].[Nombre Tiempo].[Nombre Tiempo].ALLMEMBERS *
-            [ESTADO FISICO ENV].[NOMBRE ESTADO FISICO].[NOMBRE ESTADO FISICO].ALLMEMBERS *
-            [DIM CARACTERISTICAS ENTREGA].[Modo Entrega].[Modo Entrega].ALLMEMBERS *
-            [OPERATIVOS].[Nombre Operativo].[Nombre Operativo].ALLMEMBERS
-        )}
-    ON ROWS
-    FROM (
-        SELECT ({
             [PROCESO_CONCEPTO].[Nombre Proceso].&[DEVOLUCION ZONA URBANA],
             [PROCESO_CONCEPTO].[Nombre Proceso].&[ENTRADA DE REGIONAL],
             [PROCESO_CONCEPTO].[Nombre Proceso].&[ENTRADA DE ZONA URBANA],
@@ -138,7 +146,8 @@ static string BuildMdx(int anio, int mes, int dia, string cubo = "MOVIMIENTO_POR
             [PROCESO_CONCEPTO].[Nombre Proceso].&[ENTREGA VERIFICADA],
             [PROCESO_CONCEPTO].[Nombre Proceso].&[REVERSION PROCESO OPERATIVO],
             [PROCESO_CONCEPTO].[Nombre Proceso].&[SALIDA A ZONA URBANA]
-        })
+        }
+    )
         ON COLUMNS FROM (
             SELECT ({ [TIEMPO].[Dia].&[{{dia}}] })
             ON COLUMNS FROM (
@@ -152,11 +161,14 @@ static string BuildMdx(int anio, int mes, int dia, string cubo = "MOVIMIENTO_POR
     )
     WHERE ( [TIEMPO].[MONTH OF YEAR].&[{{mes}}] )
     CELL PROPERTIES VALUE
-    """;
+""";
 
 // ─── Inserción en SQL Server via SqlBulkCopy ─────────────────────────────────
 static int InsertRows(SqlConnection conn, AdomdDataReader reader, int anio, int mes, int dia)
 {
+    // Sin datos para este día: el cubo no retorna esquema cuando NON EMPTY elimina todo
+    if (reader.FieldCount == 0) return -1;
+
     // Índices de las medidas en el reader (se resuelven una sola vez)
     int ordGuias  = reader.GetOrdinal("[Measures].[Cantidad Guias]");
     int ordEnvios = reader.GetOrdinal("[Measures].[Cantidad Envios]");
@@ -183,6 +195,8 @@ static int InsertRows(SqlConnection conn, AdomdDataReader reader, int anio, int 
     dt.Columns.Add("EstadoFisico",         typeof(string));
     dt.Columns.Add("ModoEntrega",          typeof(string));
     dt.Columns.Add("NombreOperativo",      typeof(string));
+    dt.Columns.Add("ManejaCliente",        typeof(string));
+    dt.Columns.Add("NombreCliente",        typeof(string));
     dt.Columns.Add("CantidadGuias",        typeof(decimal));
     dt.Columns.Add("CantidadEnvios",       typeof(decimal));
     dt.Columns.Add("FechaCarga",           typeof(DateTime));
@@ -209,6 +223,8 @@ static int InsertRows(SqlConnection conn, AdomdDataReader reader, int anio, int 
             NullSafe(reader[15]), // EstadoFisico
             NullSafe(reader[16]), // ModoEntrega
             NullSafe(reader[17]), // NombreOperativo
+            NullSafe(reader[18]), // ManejaCliente
+            NullSafe(reader[19]), // NombreCliente
             raw  is DBNull ? DBNull.Value : (object)Convert.ToDecimal(raw),
             rawE is DBNull ? DBNull.Value : (object)Convert.ToDecimal(rawE),
             fechaCarga
@@ -277,11 +293,26 @@ static void EnsureTargetTable(SqlConnection conn)
                 EstadoFisico          NVARCHAR(100) NULL,
                 ModoEntrega           NVARCHAR(100) NULL,
                 NombreOperativo       NVARCHAR(200) NULL,
+                ManejaCliente         NVARCHAR(100) NULL,
+                NombreCliente         NVARCHAR(200) NULL,
                 CantidadGuias         DECIMAL(18,2) NULL,
                 CantidadEnvios        DECIMAL(18,2) NULL,
                 FechaCarga            DATETIME      NOT NULL DEFAULT GETDATE()
             );
         END
+
+        -- Agregar columnas nuevas si la tabla ya existía sin ellas
+        IF NOT EXISTS (
+            SELECT 1 FROM sys.columns
+            WHERE object_id = OBJECT_ID('TMP.FAC_CONSUMO_CUBO_MOVXPRO') AND name = 'ManejaCliente'
+        )
+            ALTER TABLE TMP.FAC_CONSUMO_CUBO_MOVXPRO ADD ManejaCliente NVARCHAR(100) NULL;
+
+        IF NOT EXISTS (
+            SELECT 1 FROM sys.columns
+            WHERE object_id = OBJECT_ID('TMP.FAC_CONSUMO_CUBO_MOVXPRO') AND name = 'NombreCliente'
+        )
+            ALTER TABLE TMP.FAC_CONSUMO_CUBO_MOVXPRO ADD NombreCliente NVARCHAR(200) NULL;
         """;
 
     using var cmd = new SqlCommand(ddl, conn);
