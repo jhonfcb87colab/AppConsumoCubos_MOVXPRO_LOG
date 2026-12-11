@@ -134,7 +134,9 @@ FROM (
             [PROCESO_CONCEPTO].[Nombre Proceso].&[ENTRADA PUNTO DE SERVICIO],
             [PROCESO_CONCEPTO].[Nombre Proceso].&[ENTREGA VERIFICADA],
             [PROCESO_CONCEPTO].[Nombre Proceso].&[REVERSION PROCESO OPERATIVO],
-            [PROCESO_CONCEPTO].[Nombre Proceso].&[SALIDA A ZONA URBANA]
+            [PROCESO_CONCEPTO].[Nombre Proceso].&[SALIDA A ZONA URBANA],
+            [PROCESO_CONCEPTO].[Nombre Proceso].&[CONTROL DE INVENTARIOS],
+            [PROCESO_CONCEPTO].[Nombre Proceso].&[SALIDA A REGIONAL]
         }
     )
         ON COLUMNS FROM (
