@@ -14,7 +14,7 @@ public class Program
         try
         {
             const string ConfigPath = @"\\t_serv-dbi01\T\App_Consumir_cubos\Mov_x_proceso_veh\config\appsettings.json";
-            var cfg = AppConfig.Load(ConfigPath);
+            var cfg     = AppConfig.Load(ConfigPath);
             var appArgs = AppArgs.Parse(args, cfg.Olap.DiasAtrasDefault);
 
             Console.WriteLine($"Inicio: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
@@ -47,34 +47,33 @@ public class Program
             }
 
             Console.WriteLine($"Proceso completado. Total filas: {totalFilas}  |  {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-            Environment.Exit(0);
+            // return limpio: los using cierran conexiones ADOMD y SQL antes de salir
         }
         catch (Exception ex)
         {
             string mensaje = $"""
-        ════════════════════════════════════════
-        ERROR  {DateTime.Now:yyyy-MM-dd HH:mm:ss}
-        Máquina : {Environment.MachineName}
-        Usuario : {Environment.UserDomainName}\{Environment.UserName}
-        .NET    : {Environment.Version}
-        ────────────────────────────────────────
-        {ex.GetType().FullName}
-        {ex.Message}
+                ════════════════════════════════════════
+                ERROR  {DateTime.Now:yyyy-MM-dd HH:mm:ss}
+                Máquina : {Environment.MachineName}
+                Usuario : {Environment.UserDomainName}\{Environment.UserName}
+                .NET    : {Environment.Version}
+                ────────────────────────────────────────
+                {ex.GetType().FullName}
+                {ex.Message}
 
-        StackTrace:
-        {ex.StackTrace}
-        ════════════════════════════════════════
-        """;
+                StackTrace:
+                {ex.StackTrace}
+                ════════════════════════════════════════
+                """;
 
             Console.Error.WriteLine(mensaje);
 
             try { File.AppendAllText(logPath, mensaje + Environment.NewLine); }
             catch { /* si no puede escribir el log, al menos se mostró en consola */ }
 
-            Environment.Exit(1);
+            Environment.ExitCode = 1;
         }
-        
-        Environment.Exit(0);
-
+        // El proceso termina aquí: .NET ejecuta los finalizadores y cierra
+        // conexiones/recursos de los using antes de devolver el control a SSIS.
     }
 }
